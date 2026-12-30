@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sasmita R — Luniverse | A Universe Within Me</title>
+  <meta name="description" content="Interactive space and magic portfolio of Sasmita R — B.E. Computer and Communication Engineering sophomore, IoT developer, and creative dreamer." />
+
+  <!-- Celestial Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Background Cosmos Canvas & Ambient Nebula Glows -->
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+  <div class="nebula-backdrop" aria-hidden="true">
+    <div class="nebula-blob one"></div>
+    <div class="nebula-blob two"></div>
+    <div class="nebula-blob three"></div>
+  </div>
+
+  <!-- Stardust Cursor Trail Canvas -->
+  <canvas id="stardust-cursor-canvas" aria-hidden="true"></canvas>
+
+  <!-- Space-Travel Warp Transition Overlay -->
+  <div class="warp-overlay" id="warp-overlay" aria-hidden="true">
+    <div class="warp-label" id="warp-label">Entering Orbit...</div>
+  </div>
+
+  <!-- Custom Animated Loading Screen ("Entering Luniverse...") -->
+  <div class="loader-screen" id="loader-screen" role="status" aria-live="polite">
+    <div class="loader-orbital">
+      <div class="loader-ring r1"><span class="loader-orbit-dot"></span></div>
+      <div class="loader-ring r2"></div>
+      <div class="loader-ring r3"></div>
+      <div class="loader-moon"></div>
+    </div>
+    <div class="loader-eyebrow">Sasmita R · Portfolio</div>
+    <h1 class="loader-title">Entering Luniverse<span class="loader-dots"></span></h1>
+    <p class="loader-sub">&ldquo;A universe within me.&rdquo;</p>
+    <div class="loader-progress-wrap">
+      <div class="loader-progress-bar" id="loader-progress-bar"></div>
+    </div>
+    <div class="loader-meta">
+      <span id="loader-status">Aligning lunar orbits...</span>
+      <span id="loader-pct">0%</span>
+    </div>
+    <button type="button" class="loader-skip" id="loader-skip">Enter Now ✦</button>
+  </div>
+
+  <!-- Floating Navigation Dock -->
+  <header class="top-nav" id="top-nav">
+    <a href="#moon" class="brand-mark" data-warp="moon" aria-label="Luniverse Home">
+      <span class="brand-moon" aria-hidden="true"></span>
+      <span class="brand-text">LUNIVERSE</span>
+    </a>
+
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a href="#moon" class="nav-link active" data-warp="moon"><span class="nav-num">01</span>The Moon</a></li>
+        <li><a href="#nebula" class="nav-link" data-warp="nebula"><span class="nav-num">02</span>Nebula</a></li>
+        <li><a href="#tech" class="nav-link" data-warp="tech"><span class="nav-num">03</span>Tech Planet</a></li>
+        <li><a href="#orbit" class="nav-link" data-warp="orbit"><span class="nav-num">04</span>Orbit</a></li>
+        <li><a href="#stardust" class="nav-link" data-warp="stardust"><span class="nav-num">05</span>Stardust</a></li>
+        <li><a href="#constellation" class="nav-link" data-warp="constellation"><span class="nav-num">06</span>Constellation</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="nav-resume-btn" data-open-resume>Resume Specs ✧</button>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#moon" data-warp="moon"><span>01 · The Moon (Home)</span><span>🌙</span></a>
+    <a href="#nebula" data-warp="nebula"><span>02 · Nebula (About Me)</span><span>🌌</span></a>
+    <a href="#tech" data-warp="tech"><span>03 · Tech Planet (Skills)</span><span>🪐</span></a>
+    <a href="#orbit" data-warp="orbit"><span>04 · Orbit (Projects)</span><span>🚀</span></a>
+    <a href="#stardust" data-warp="stardust"><span>05 · Stardust (Creative)</span><span>✨</span></a>
+    <a href="#constellation" data-warp="constellation"><span>06 · Constellation (Contact)</span><span>🌠</span></a>
+    <button type="button" class="btn-secondary" data-open-resume style="margin-top: 0.4rem;">View Resume Specs ✧</button>
+  </div>
+
+  <!-- Right Orbital Rail Progress Indicator -->
+  <aside class="orbital-rail" aria-label="Section quick jump">
+    <a href="#moon" class="rail-dot active" data-warp="moon" data-label="01 · The Moon" aria-label="Jump to The Moon"></a>
+    <a href="#nebula" class="rail-dot" data-warp="nebula" data-label="02 · Nebula" aria-label="Jump to Nebula"></a>
+    <a href="#tech" class="rail-dot" data-warp="tech" data-label="03 · Tech Planet" aria-label="Jump to Tech Planet"></a>
+    <a href="#orbit" class="rail-dot" data-warp="orbit" data-label="04 · Orbit" aria-label="Jump to Orbit"></a>
+    <a href="#stardust" class="rail-dot" data-warp="stardust" data-label="05 · Stardust" aria-label="Jump to Stardust"></a>
+    <a href="#constellation" class="rail-dot" data-warp="constellation" data-label="06 · Constellation" aria-label="Jump to Constellation"></a>
+  </aside>
+
+  <!-- Floating Ambient Space Sound Toggle -->
+  <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="Toggle ambient space sound">
+    <span class="sound-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    <span id="sound-label">Space Sound</span>
+  </button>
+
+  <!-- Notification Toast -->
+  <div class="cosmic-toast" id="cosmic-toast" role="status" aria-live="polite"></div>
+
+  <!-- Main Content -->
+  <main>
+    <!-- ======================================================================
+         01. THE MOON — Interactive Hero Section
+         ====================================================================== -->
+    <section id="moon" class="section hero-section">
+      <div class="section-inner">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <div class="hero-tagline-pill">
+              <span>🌙</span>
+              <span>&ldquo;A universe within me.&rdquo;</span>
+            </div>
+            <div class="hero-greeting">01 · The Moon — Home</div>
+            <h1 class="hero-name">SASMITA R</h1>
+            <p class="hero-role">
+              <span>B.E. Computer &amp; Communication Engineering</span>
+              <span class="hero-role-dot">✦</span>
+              <span>Sophomore</span>
+            </p>
+            <p class="hero-intro">
+              &ldquo;Welcome to my universe. A little space where ideas become reality.&rdquo;
+            </p>
+            <p class="hero-summary">
+              Building a strong foundation across software development, digital electronics, IoT systems, and communication technology — driven by curiosity, precision, and creative magic.
+            </p>
+
+            <!-- Interactive Hero Details Gathered from Resume -->
+            <div class="hero-specs">
+              <button type="button" class="spec-chip" data-warp="nebula">
+                <span class="spec-icon">🎓</span>
+                <span class="spec-text">
+                  <strong>8.89 CGPA · Sem 1</strong>
+                  <span>Nehru Institute of Tech</span>
+                </span>
+              </button>
+              <button type="button" class="spec-chip" data-project="award">
+                <span class="spec-icon">🏆</span>
+                <span class="spec-text">
+                  <strong>1st Prize · Convergence 2k26</strong>
+                  <span>Paper Presentation Winner</span>
+                </span>
+              </button>
+              <button type="button" class="spec-chip" data-project="python">
+                <span class="spec-icon">🐍</span>
+                <span class="spec-text">
+                  <strong>NPTEL Certified</strong>
+                  <span>Joy of Computing · Python</span>
+                </span>
+              </button>
+              <button type="button" class="spec-chip" data-project="iot">
+                <span class="spec-icon">📡</span>
+                <span class="spec-text">
+                  <strong>ESP32 &amp; MQTT IoT</strong>
+                  <span>Real-time Temp Derivatives</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="hero-ctas">
+              <button type="button" class="btn-primary" data-warp="orbit">Explore My Planets 🪐</button>
+              <button type="button" class="btn-secondary" data-open-resume>Interactive Resume ✧</button>
+              <button type="button" class="btn-secondary" data-warp="constellation">Connect 🌠</button>
+            </div>
+          </div>
+
+          <!-- Rotating 3D Moon + Glowing Portrait Medallion -->
+          <div class="hero-visual">
+            <div class="moon-stage">
+              <div class="moon-aura" aria-hidden="true"></div>
+              <div class="moon-orbit-ring outer" aria-hidden="true">
+                <span class="moon-orbit-gem"></span>
+              </div>
+              <div class="moon-orbit-ring inner" aria-hidden="true"></div>
+
+              <span class="moon-drag-hint">Drag to spin moon ↻</span>
+              <div id="moon-canvas-container" aria-label="Interactive rotating 3D moon"></div>
+
+              <!-- Floating Award Telemetry Badge -->
+              <div class="hero-float-badge">
+                <span style="font-size: 1.25rem;">📍</span>
+                <div>
+                  <strong>Coimbatore, TN</strong>
+                  <span>2025 – 2029 · Anna Univ</span>
+                </div>
+              </div>
+
+              <!-- Sasmita's Glowing Portrait Card -->
+              <div class="hero-portrait-card">
+                <div class="portrait-ring">
+                  <img src="assets/sasmita.jpg" alt="Portrait of Sasmita R" />
+                  <span class="portrait-status" title="Open for internships"></span>
+                </div>
+                <div class="portrait-info">
+                  <strong>Sasmita R</strong>
+                  <span>CCE Engineer &amp; Creator</span>
+                  <small>OPEN FOR INTERNSHIPS ✦</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#nebula" class="hero-scroll-indicator" data-warp="nebula" aria-label="Scroll to Nebula About section">
+        <span class="scroll-mouse"></span>
+        <span>Scroll to launch</span>
+      </a>
+    </section>
+
+    <div class="star-divider" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         02. NEBULA — About Me
+         ====================================================================== -->
+    <section id="nebula" class="section">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <div class="section-kicker">02 · Nebula — About Me</div>
+          <h2 class="section-title">Born of Logic &amp; Stardust</h2>
+          <p class="section-lead">
+            A curious engineering student balancing circuits, code, and real-time IoT with drawing, arts &amp; crafts, and imaginative storytelling.
+          </p>
+        </div>
+
+        <div class="nebula-layout">
+          <!-- Left Cosmic Profile Card -->
+          <div class="glass-card about-portrait-card reveal">
+            <div class="about-frame">
+              <img src="assets/sasmita.jpg" alt="Sasmita R smiling in cosmic frame" />
+            </div>
+            <h3 class="about-card-name">SASMITA R</h3>
+            <p class="about-card-sub">B.E. Computer &amp; Communication Engineering</p>
+
+            <div class="about-mini-stats">
+              <div class="mini-stat">
+                <strong>8.89</strong>
+                <span>CGPA (Sem 1)</span>
+              </div>
+              <div class="mini-stat">
+                <strong>1st</strong>
+                <span>Symposium Prize</span>
+              </div>
+              <div class="mini-stat">
+                <strong>12W</strong>
+                <span>NPTEL Python</span>
+              </div>
+            </div>
+
+            <div class="about-tags">
+              <span class="cosmic-tag">Tamil &amp; English</span>
+              <span class="cosmic-tag">Arts &amp; Crafts</span>
+              <span class="cosmic-tag">Drawing</span>
+              <span class="cosmic-tag">Creative Thinking</span>
+            </div>
+
+            <p class="about-quote">&ldquo;Small human. Infinite possibilities.&rdquo;</p>
+          </div>
+
+          <!-- Right Interactive Story / Journey Tabs -->
+          <div class="glass-card nebula-panel reveal reveal-delay-1">
+            <div class="nebula-tabs" role="tablist" aria-label="About me tabs">
+              <button type="button" class="nebula-tab active" data-tab="story" role="tab">My Story</button>
+              <button type="button" class="nebula-tab" data-tab="journey" role="tab">Academic Orbit</button>
+              <button type="button" class="nebula-tab" data-tab="awards" role="tab">Awards &amp; Certs</button>
+              <button type="button" class="nebula-tab" data-tab="strengths" role="tab">Soft Skills</button>
+            </div>
+
+            <!-- Story Tab -->
+            <div class="tab-pane active" id="tab-story" role="tabpanel">
+              <div class="story-copy">
+                <p>
+                  I am a motivated and detail-oriented Computer and Communication Engineering sophomore at <strong>Nehru Institute of Technology (Anna University)</strong> in Coimbatore, Tamil Nadu.
+                </p>
+                <p>
+                  My curiosity lives where hardware whispers to software — sampling real-world temperature curves on an ESP32, shaping mathematical intuition into smart safety relays, and presenting ideas clearly on stage.
+                </p>
+                <p>
+                  Right now, I am seeking an <strong>internship</strong> where I can gain hands-on technical exposure, apply my programming foundations to real-world challenges, and contribute to thoughtful engineering solutions in a growth-oriented team.
+                </p>
+              </div>
+              <div class="story-highlights">
+                <div class="highlight-box">
+                  <h4>🔬 Engineering Curiosity</h4>
+                  <p>Software development, digital electronics, IoT firmware &amp; communication systems.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>🎨 Creative Spirit</h4>
+                  <p>Drawing, arts &amp; crafts, and turning abstract thoughts into visual magic.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>🌍 Languages Known</h4>
+                  <p>Fluent in Tamil &amp; English for clear technical and everyday collaboration.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>🚀 Current Mission</h4>
+                  <p>Growing from classroom fundamentals into impactful real-world engineering builds.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Journey Timeline Tab -->
+            <div class="tab-pane" id="tab-journey" role="tabpanel">
+              <div class="cosmic-timeline">
+                <div class="timeline-item">
+                  <div class="timeline-date">August 2025 – June 2029</div>
+                  <h4>B.E. Computer and Communication Engineering</h4>
+                  <p>Nehru Institute of Technology, Anna University, Coimbatore · Achieved <strong>8.89 CGPA</strong> in the first semester.</p>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">January 2026</div>
+                  <h4>NPTEL Certification Completed</h4>
+                  <p>Finished the 12-week course <strong>&ldquo;The Joy of Computing using Python&rdquo;</strong>, deepening algorithmic and Python foundations.</p>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">March 12, 2026</div>
+                  <h4>First Prize — Convergence 2k26</h4>
+                  <p>Won 1st Place in Paper Presentation at the National Level Symposium held at Nehru Institute of Technology.</p>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-date">Next Orbit</div>
+                  <h4>Internship &amp; Hands-On Engineering</h4>
+                  <p>Ready to learn rapidly, collaborate with mentors, and build practical software, IoT, and communication systems.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Awards & Certifications Tab -->
+            <div class="tab-pane" id="tab-awards" role="tabpanel">
+              <div class="award-card">
+                <span class="award-badge-icon">🏆</span>
+                <div>
+                  <h4>First Prize in Paper Presentation</h4>
+                  <p>Awarded top honors at <strong>Convergence 2k26</strong> — A National Level Symposium.</p>
+                  <div class="award-meta">
+                    <span>📍 Nehru Institute of Technology</span>
+                    <span>📅 March 12, 2026</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="award-card">
+                <span class="award-badge-icon">🐍</span>
+                <div>
+                  <h4>NPTEL Certification — The Joy of Computing using Python</h4>
+                  <p>Successfully completed a comprehensive 12-week course strengthening programming logic and computational creativity.</p>
+                  <div class="award-meta">
+                    <span>🎓 NPTEL</span>
+                    <span>📅 Completed Jan 2026 (12 Weeks)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Soft Skills Tab -->
+            <div class="tab-pane" id="tab-strengths" role="tabpanel">
+              <div class="story-highlights" style="margin-top: 0;">
+                <div class="highlight-box">
+                  <h4>💬 Clear &amp; Effective Communication</h4>
+                  <p>Translating technical ideas into structured explanations — reflected in winning First Prize in Paper Presentation.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>🤝 Team Collaboration</h4>
+                  <p>Enjoying shared brainstorming, peer learning, and building solutions smoothly with diverse teammates.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>⚡ Adaptability &amp; Quick Learning</h4>
+                  <p>Picking up new tools, microcontrollers, languages, and workflows enthusiastically.</p>
+                </div>
+                <div class="highlight-box">
+                  <h4>✨ Creative Thinking</h4>
+                  <p>Approaching engineering problems with imagination nurtured through drawing and crafts.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="star-divider" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         03. TECH PLANET — My Skills
+         ====================================================================== -->
+    <section id="tech" class="section">
+      <div class="section-inner">
+        <div class="section-header center reveal">
+          <div class="section-kicker">03 · Tech Planet — My Skills</div>
+          <h2 class="section-title">Tools Inside My Orbit</h2>
+          <p class="section-lead">
+            A grounded snapshot of the programming languages, databases, web basics, embedded IoT hardware, and communication engineering foundations I am actively growing.
+          </p>
+        </div>
+
+        <div class="skills-filter-bar reveal" role="group" aria-label="Filter skills by category">
+          <button type="button" class="skill-filter-btn active" data-filter="all">All Stars</button>
+          <button type="button" class="skill-filter-btn" data-filter="code">Programming</button>
+          <button type="button" class="skill-filter-btn" data-filter="iot">Hardware &amp; IoT</button>
+          <button type="button" class="skill-filter-btn" data-filter="web">Web &amp; Database</button>
+          <button type="button" class="skill-filter-btn" data-filter="soft">Soft Skills</button>
+        </div>
+
+        <div class="skills-layout">
+          <!-- Rotating Decorative Tech Planet -->
+          <div class="tech-planet-stage reveal" aria-hidden="true">
+            <div class="tech-ring r1"></div>
+            <div class="tech-ring r2"></div>
+            <div class="tech-core-planet">
+              <div class="tech-core-label">
+                <strong>CCE CORE</strong>
+                <span>Tech Planet</span>
+              </div>
+            </div>
+            <span class="tech-satellite s1">Python · NPTEL</span>
+            <span class="tech-satellite s2">ESP32</span>
+            <span class="tech-satellite s3">MySQL</span>
+            <span class="tech-satellite s4">HTML5</span>
+            <span class="tech-satellite s5">C / C++</span>
+          </div>
+
+          <!-- Skills Grid -->
+          <div class="skills-grid reveal reveal-delay-1">
+            <article class="skill-card" data-category="code">
+              <div class="skill-top">
+                <div class="skill-name-wrap"><span class="skill-icon">🐍</span><span class="skill-name">Python</span></div>
+                <span class="skill-level">Certified Basics</span>
+              </div>
+              <p class="skill-desc">NPTEL 12-week course (The Joy of Computing using Python), core logic &amp; problem solving.</p>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="76"></div></div>
+            </article>
+
+            <article class="skill-card" data-category="code">
+              <div class="skill-top">
+                <div class="skill-name-wrap"><span class="skill-icon">⚙️</span><span class="skill-name">C &amp; C++</span></div>
+                <span class="skill-level">Foundation</span>
+              </div>
+              <p class="skill-desc">Programming basics plus hands-on embedded C/C++ firmware written for ESP32 IoT sensing.</p>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="72"></div></div>
+            </article>
+
+            <article class="skill-card" data-category="code">
+              <div class="skill-top">
+                <div class="skill-name-wrap"><span class="skill-icon">☕</span><span class="skill-name">Java</span></div>
+                <span class="skill-level">Basics</span>
+              </div>
+              <p class="skill-desc">Object-oriented programming fundamentals and structured software problem solving.</p>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="58"></div></div>
+            </article>
+
+            <article class="skill-card" data-category="web">
+              <div class="skill-top">
+                <div class="skill-name-wrap"><span class="skill-icon">🗄️</span><span class="skill-name">MySQL</span></div>
+                <span class="skill-level">Basics</span>
+              </div>
+              <p class="skill-desc">Relational database management fundamentals, structured tables, and query essentials.</p>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="60"></div></div>
+            </article>
+
+            <article class="skill-card" data-category="web">
+              <div class="skill-top">
+                <div class="skill-name-wrap"><span class="skill-icon">🌐</span><span class="skill-name">HTML &amp; Web Basics</span></div>
+                <span class="skill-level">Basics</span>
+              </div>
+              <p class="skill-desc">Semantic markup and crafting expressive personal web experiences like Luniverse.</p>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="68"></div></div>
+            </article>
+
+            <article class="skill-card" data-category="iot">
+              <div class="skill-top">
+                <div class="skill-name-wrap"><span class="skill-icon">📡</span><span class="skill-name">ESP32 · IoT · MQTT</span></div>
+                <span class="skill-level">Project Built</span>
+              </div>
+              <p class="skill-desc">Real-time sensor sampling, digital filters, discrete slope math, MQTT telemetry &amp; safety relays.</p>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="78"></div></div>
+            </article>
+
+            <article class="skill-card" data-category="iot">
+              <div class="skill-top">
+                <div class="skill-name-wrap"><span class="skill-icon">⚡</span><span class="skill-name">Digital Electronics &amp; Comm</span></div>
+                <span class="skill-level">Academic Core</span>
+              </div>
+              <p class="skill-desc">B.E. CCE foundation spanning digital circuits, signals, and communication systems.</p>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="74"></div></div>
+            </article>
+
+            <article class="skill-card" data-category="soft">
+              <div class="skill-top">
+                <div class="skill-name-wrap"><span class="skill-icon">💫</span><span class="skill-name">Communication &amp; Teamwork</span></div>
+                <span class="skill-level">Strength</span>
+              </div>
+              <p class="skill-desc">Clear presentation (1st Prize winner), team collaboration, adaptability &amp; quick learning.</p>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="star-divider" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         04. ORBIT — Interactive Planet Projects Section
+         ====================================================================== -->
+    <section id="orbit" class="section">
+      <div class="section-inner">
+        <div class="section-header center reveal">
+          <div class="section-kicker">04 · Orbit — My Projects</div>
+          <h2 class="section-title">Click a Planet to Explore</h2>
+          <p class="section-lead">
+            Every milestone and project orbits as its own world — hover to pause time, click any planet to open its full mission log.
+          </p>
+        </div>
+
+        <div class="orbit-controls reveal">
+          <button type="button" class="orbit-view-btn active" id="view-orbit-btn">🪐 Orbital View</button>
+          <button type="button" class="orbit-view-btn" id="view-grid-btn">✦ Star-Grid View</button>
+          <span class="orbit-hint">Hover system to pause · Click planet to open</span>
+        </div>
+
+        <!-- Interactive Elliptical Solar System -->
+        <div class="solar-stage reveal" id="solar-stage" aria-label="Interactive orbiting project planets">
+          <div class="orbit-track t1"></div>
+          <div class="orbit-track t2"></div>
+          <div class="orbit-track t3"></div>
+          <div class="orbit-track t4"></div>
+          <div class="orbit-track t5"></div>
+
+          <div class="solar-center-star">
+            <span>SASMITA'S<br />ORBIT</span>
+          </div>
+
+          <button type="button" class="planet-node" data-project="iot" aria-label="Open PyroSlope IoT project planet">
+            <span class="planet-sphere planet-iot"><span class="planet-ring-deco"></span></span>
+            <span class="planet-label">PyroSlope IoT</span>
+          </button>
+
+          <button type="button" class="planet-node" data-project="award" aria-label="Open Convergence 2k26 award planet">
+            <span class="planet-sphere planet-award"></span>
+            <span class="planet-label">Convergence 2k26</span>
+          </button>
+
+          <button type="button" class="planet-node" data-project="python" aria-label="Open PyJoy Nebula certification planet">
+            <span class="planet-sphere planet-python"></span>
+            <span class="planet-label">PyJoy Nebula</span>
+          </button>
+
+          <button type="button" class="planet-node" data-project="luniverse" aria-label="Open Luniverse portfolio planet">
+            <span class="planet-sphere planet-luniverse"><span class="planet-ring-deco"></span></span>
+            <span class="planet-label">Luniverse</span>
+          </button>
+
+          <button type="button" class="planet-node" data-project="future" aria-label="Open Signal Frontier upcoming project planet">
+            <span class="planet-sphere planet-future"></span>
+            <span class="planet-label">Signal Frontier</span>
+          </button>
+        </div>
+
+        <!-- Alternative Star-Grid View (also acts as clean mobile/quick access) -->
+        <div class="project-grid hidden-view" id="project-grid">
+          <button type="button" class="project-card" data-project="iot">
+            <div class="project-card-head">
+              <span class="planet-sphere planet-iot mini-planet"><span class="planet-ring-deco"></span></span>
+              <div>
+                <div class="project-card-type">Flagship IoT Project</div>
+                <h3>PyroSlope IoT</h3>
+              </div>
+            </div>
+            <p>Derivatives of temperature by temperature sensor using IoT, ESP32 embedded C/C++, digital filters, and MQTT safety relays.</p>
+            <span class="project-card-cta">Open Planet ⟶</span>
+          </button>
+
+          <button type="button" class="project-card" data-project="award">
+            <div class="project-card-head">
+              <span class="planet-sphere planet-award mini-planet"></span>
+              <div>
+                <div class="project-card-type">1st Prize · Symposium</div>
+                <h3>Convergence 2k26</h3>
+              </div>
+            </div>
+            <p>First Prize in Paper Presentation at the National Level Symposium held at Nehru Institute of Technology (Mar 12, 2026).</p>
+            <span class="project-card-cta">Open Planet ⟶</span>
+          </button>
+
+          <button type="button" class="project-card" data-project="python">
+            <div class="project-card-head">
+              <span class="planet-sphere planet-python mini-planet"></span>
+              <div>
+                <div class="project-card-type">NPTEL Certification</div>
+                <h3>PyJoy Nebula</h3>
+              </div>
+            </div>
+            <p>Completed &ldquo;The Joy of Computing using Python&rdquo; — a 12-week journey completed in January 2026.</p>
+            <span class="project-card-cta">Open Planet ⟶</span>
+          </button>
+
+          <button type="button" class="project-card" data-project="luniverse">
+            <div class="project-card-head">
+              <span class="planet-sphere planet-luniverse mini-planet"><span class="planet-ring-deco"></span></span>
+              <div>
+                <div class="project-card-type">Creative Web</div>
+                <h3>Luniverse</h3>
+              </div>
+            </div>
+            <p>Interactive space &amp; magic portfolio built with a 3D procedural moon, stardust cursor, Web Audio ambiance, and cosmic transitions.</p>
+            <span class="project-card-cta">Open Planet ⟶</span>
+          </button>
+
+          <button type="button" class="project-card" data-project="future">
+            <div class="project-card-head">
+              <span class="planet-sphere planet-future mini-planet"></span>
+              <div>
+                <div class="project-card-type">Upcoming Orbit</div>
+                <h3>Signal Frontier</h3>
+              </div>
+            </div>
+            <p>Reserved space for next semester's digital electronics, MySQL web builds, and AIoT experiments.</p>
+            <span class="project-card-cta">Open Planet ⟶</span>
+          </button>
+        </div>
+
+        <!-- Always-accessible quick planet chips -->
+        <div class="orbit-controls reveal reveal-delay-1" style="margin-top: 0.75rem; margin-bottom: 0;">
+          <button type="button" class="orbit-view-btn" data-project="iot">🪐 PyroSlope IoT</button>
+          <button type="button" class="orbit-view-btn" data-project="award">🏆 Convergence 2k26</button>
+          <button type="button" class="orbit-view-btn" data-project="python">🐍 PyJoy Python</button>
+          <button type="button" class="orbit-view-btn" data-project="luniverse">🌙 Luniverse</button>
+          <button type="button" class="orbit-view-btn" data-project="future">✦ Next Orbit</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="star-divider" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         05. STARDUST — Creative Corner
+         ====================================================================== -->
+    <section id="stardust" class="section">
+      <div class="section-inner">
+        <div class="section-header reveal">
+          <div class="section-kicker">05 · Stardust — Creative Corner</div>
+          <h2 class="section-title">Where Imagination Glows</h2>
+          <p class="section-lead">
+            Beyond circuits and code, I love arts &amp; crafts, drawing, and creative thinking. Draw your own glowing constellation below or preview artwork right in this corner.
+          </p>
+        </div>
+
+        <div class="stardust-grid">
+          <!-- Interactive Constellation Sketchpad -->
+          <div class="glass-card constellation-pad-card reveal">
+            <div class="pad-header">
+              <div>
+                <h3>✨ Draw Your Own Constellation</h3>
+                <p>Click or drag across the midnight canvas to weave glowing stars.</p>
+              </div>
+              <div class="pad-toolbar">
+                <button type="button" class="color-swatch active" data-color="#f6f2ff" style="background: #f6f2ff; color: #f6f2ff;" aria-label="Pearl color"></button>
+                <button type="button" class="color-swatch" data-color="#d8b4fe" style="background: #d8b4fe; color: #d8b4fe;" aria-label="Lilac color"></button>
+                <button type="button" class="color-swatch" data-color="#c4b5fd" style="background: #c4b5fd; color: #c4b5fd;" aria-label="Lavender color"></button>
+                <button type="button" class="color-swatch" data-color="#b8c0ff" style="background: #b8c0ff; color: #b8c0ff;" aria-label="Moonlight blue color"></button>
+                <button type="button" class="pad-btn active" id="pad-toggle-lines">Lines: On</button>
+                <button type="button" class="pad-btn" id="pad-clear">Clear</button>
+                <button type="button" class="pad-btn" id="pad-save">Save PNG</button>
+              </div>
+            </div>
+            <div class="pad-canvas-wrap">
+              <canvas id="stardust-pad" aria-label="Interactive constellation drawing canvas"></canvas>
+              <span class="pad-overlay-hint">Click / drag to paint stars ✦</span>
+            </div>
+          </div>
+
+          <!-- Creative Interests & Local Artwork Preview -->
+          <div class="creative-cards reveal reveal-delay-1">
+            <div class="creative-card">
+              <div class="creative-icon">🎨</div>
+              <div>
+                <h4>Drawing &amp; Sketching</h4>
+                <p>Capturing quiet moods, visual ideas, and imaginative concepts on paper — bringing patience and eye for detail to UI design too.</p>
+              </div>
+            </div>
+
+            <div class="creative-card">
+              <div class="creative-icon">🧵</div>
+              <div>
+                <h4>Arts &amp; Crafts</h4>
+                <p>Hands-on making and tactile creativity — the same joy of assembling tiny pieces that powers my love for hardware and IoT prototypes.</p>
+              </div>
+            </div>
+
+            <div class="creative-card">
+              <div class="creative-icon">💡</div>
+              <div>
+                <h4>Creative Thinking</h4>
+                <p>Finding unexpected, human-centered angles for technical ideas, paper presentations, and playful interactive experiments.</p>
+              </div>
+            </div>
+
+            <div class="artwork-upload-box">
+              <p><strong>Showcase Slot:</strong> Have drawings, crafts, or photography ready? Preview them instantly right inside your browser (never uploaded externally).</p>
+              <label class="btn-secondary" style="cursor: pointer; padding: 0.55rem 1.1rem; font-size: 0.8rem;">
+                + Add Local Artwork Preview
+                <input type="file" id="artwork-upload-input" accept="image/*" multiple class="sr-only" />
+              </label>
+              <div class="artwork-preview-grid" id="artwork-preview-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="star-divider" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         06. CONSTELLATION — Contact Section
+         ====================================================================== -->
+    <section id="constellation" class="section">
+      <div class="section-inner">
+        <div class="section-header center reveal">
+          <div class="section-kicker">06 · Constellation — Contact</div>
+          <h2 class="section-title">Connect Across the Stars</h2>
+          <p class="section-lead">
+            Looking for an enthusiastic CCE intern, project collaborator, or fellow dreamer? Click any star in the constellation or send a transmission below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Interactive SVG Constellation Star Map + Contact Cards -->
+          <div class="glass-card constellation-map-card reveal">
+            <div class="constellation-svg-wrap">
+              <svg class="constellation-svg" viewBox="0 0 520 270" role="img" aria-label="Interactive contact constellation map">
+                <!-- Constellation lines -->
+                <line class="star-line" x1="88" y1="88" x2="210" y2="54" />
+                <line class="star-line" x1="210" y1="54" x2="344" y2="108" />
+                <line class="star-line" x1="344" y1="108" x2="432" y2="70" />
+                <line class="star-line" x1="210" y1="54" x2="174" y2="188" />
+                <line class="star-line" x1="174" y1="188" x2="344" y2="108" />
+                <line class="star-line" x1="174" y1="188" x2="365" y2="212" />
+
+                <!-- Star Nodes -->
+                <g class="star-node-group" data-star-action="copy" data-star-value="lunaticbliss27@gmail.com">
+                  <circle class="star-node-halo" cx="88" cy="88" r="16"></circle>
+                  <circle class="star-node-core" cx="88" cy="88" r="5"></circle>
+                  <text class="star-node-label" x="56" y="122">EMAIL</text>
+                </g>
+
+                <g class="star-node-group" data-star-action="link" data-star-value="https://linkedin.com/in/sasmita-r-nov2711">
+                  <circle class="star-node-halo" cx="210" cy="54" r="17"></circle>
+                  <circle class="star-node-core" cx="210" cy="54" r="5.5"></circle>
+                  <text class="star-node-label" x="176" y="32">LINKEDIN</text>
+                </g>
+
+                <g class="star-node-group" data-star-action="link" data-star-value="https://github.com/sasmita-07">
+                  <circle class="star-node-halo" cx="344" cy="108" r="17"></circle>
+                  <circle class="star-node-core" cx="344" cy="108" r="5.5"></circle>
+                  <text class="star-node-label" x="318" y="84">GITHUB</text>
+                </g>
+
+                <g class="star-node-group" data-star-action="copy" data-star-value="9629827733">
+                  <circle class="star-node-halo" cx="432" cy="70" r="15"></circle>
+                  <circle class="star-node-core" cx="432" cy="70" r="4.8"></circle>
+                  <text class="star-node-label" x="406" y="102">PHONE</text>
+                </g>
+
+                <g class="star-node-group" data-star-action="copy" data-star-value="Coimbatore, Tamil Nadu">
+                  <circle class="star-node-halo" cx="174" cy="188" r="15"></circle>
+                  <circle class="star-node-core" cx="174" cy="188" r="4.8"></circle>
+                  <text class="star-node-label" x="118" y="220">COIMBATORE, TN</text>
+                </g>
+
+                <g class="star-node-group" data-star-action="copy" data-star-value="Sasmita R — Open for Internships">
+                  <circle class="star-node-halo" cx="365" cy="212" r="16"></circle>
+                  <circle class="star-node-core" cx="365" cy="212" r="5"></circle>
+                  <text class="star-node-label" x="316" y="244">OPEN TO INTERN</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="contact-links-list">
+              <button type="button" class="contact-node-card span-2" data-copy="lunaticbliss27@gmail.com" data-copy-label="Email">
+                <span class="contact-node-icon">✉️</span>
+                <span class="contact-node-text">
+                  <small>Email (Click to Copy)</small>
+                  <strong>lunaticbliss27@gmail.com</strong>
+                </span>
+              </button>
+
+              <button type="button" class="contact-node-card" data-copy="9629827733" data-copy-label="Phone">
+                <span class="contact-node-icon">📱</span>
+                <span class="contact-node-text">
+                  <small>Phone</small>
+                  <strong>+91 9629827733</strong>
+                </span>
+              </button>
+
+              <a class="contact-node-card" href="https://github.com/sasmita-07" target="_blank" rel="noopener noreferrer">
+                <span class="contact-node-icon">💻</span>
+                <span class="contact-node-text">
+                  <small>GitHub</small>
+                  <strong>github.com/sasmita-07</strong>
+                </span>
+              </a>
+
+              <a class="contact-node-card span-2" href="https://linkedin.com/in/sasmita-r-nov2711" target="_blank" rel="noopener noreferrer">
+                <span class="contact-node-icon">🔗</span>
+                <span class="contact-node-text">
+                  <small>LinkedIn</small>
+                  <strong>linkedin.com/in/sasmita-r-nov2711</strong>
+                </span>
+              </a>
+
+              <button type="button" class="contact-node-card span-2" data-copy="Coimbatore, Tamil Nadu" data-copy-label="Location">
+                <span class="contact-node-icon">📍</span>
+                <span class="contact-node-text">
+                  <small>Home Orbit</small>
+                  <strong>Coimbatore, Tamil Nadu · India</strong>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Send a Cosmic Transmission Form -->
+          <div class="glass-card contact-form-card reveal reveal-delay-1">
+            <h3>Send a Transmission</h3>
+            <p>Drop a note about internships, collaborations, or creative ideas. Submitting launches your mail client pre-addressed to me.</p>
+
+            <form id="transmission-form" novalidate>
+              <div class="form-field">
+                <label for="tx-name">Your Name</label>
+                <input type="text" id="tx-name" placeholder="Star traveler name..." required />
+              </div>
+              <div class="form-field">
+                <label for="tx-email">Your Email</label>
+                <input type="email" id="tx-email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-field">
+                <label for="tx-message">Message</label>
+                <textarea id="tx-message" placeholder="Tell me about an opportunity, project, or hello..." required></textarea>
+              </div>
+              <button type="submit" class="btn-primary" style="width: 100%;">Launch Message 🚀</button>
+              <p class="form-status" id="form-status" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p class="footer-quote">&ldquo;A universe within me.&rdquo; 🌙</p>
+    <p class="footer-meta">Crafted for SASMITA R · Luniverse Portfolio · Coimbatore, Tamil Nadu</p>
+  </footer>
+
+  <!-- Project Planet Details Modal -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Project details">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" aria-label="Close modal">✕</button>
+      <div id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Resume Snapshot Modal -->
+  <div class="modal-backdrop" id="resume-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Resume Snapshot">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" aria-label="Close resume modal">✕</button>
+      <div class="modal-kicker">Interactive Resume Snapshot</div>
+      <h3 class="modal-title">SASMITA R</h3>
+      <p class="modal-subtitle">Coimbatore, Tamil Nadu · lunaticbliss27@gmail.com · 9629827733</p>
+
+      <div class="resume-grid">
+        <div class="resume-box full">
+          <h5>Summary</h5>
+          <p>Motivated and detail-oriented Computer and Communication Engineering sophomore with a solid academic foundation in software development, digital electronics, and communication systems. Seeking an internship to gain hands-on technical exposure, apply programming skills to real-world challenges, and contribute to innovative engineering solutions in a growth-oriented organization.</p>
+        </div>
+
+        <div class="resume-box">
+          <h5>Education</h5>
+          <p><strong>B.E. Computer &amp; Communication Engineering</strong><br />Nehru Institute of Technology, Anna University<br />Aug 2025 – June 2029<br /><strong>CGPA: 8.89</strong> (First Semester)</p>
+        </div>
+
+        <div class="resume-box">
+          <h5>Achievements &amp; Certification</h5>
+          <ul>
+            <li><strong>1st Prize</strong> — Paper Presentation, Convergence 2k26 (Mar 12, 2026)</li>
+            <li><strong>NPTEL:</strong> The Joy of Computing using Python (Jan 2026, 12-week)</li>
+          </ul>
+        </div>
+
+        <div class="resume-box">
+          <h5>Technical Skills</h5>
+          <ul>
+            <li>Programming (Basics): Python, Java, C, C++</li>
+            <li>Database (Basics): MySQL</li>
+            <li>Web Dev (Basics): HTML</li>
+            <li>Embedded/IoT: ESP32, MQTT, Sensors</li>
+          </ul>
+        </div>
+
+        <div class="resume-box">
+          <h5>Soft Skills · Languages · Interests</h5>
+          <ul>
+            <li>Clear Communication, Team Collaboration, Adaptability</li>
+            <li>Languages: Tamil, English</li>
+            <li>Interests: Arts &amp; crafts, creative thinking, drawing</li>
+          </ul>
+        </div>
+
+        <div class="resume-box full">
+          <h5>Featured Project — Derivatives of Temperature by Temperature Sensor using IoT</h5>
+          <p>MCU samples a fast temperature sensor at exact intervals using digital filters and discrete math to compute real-time slope, transmitting via MQTT to a PID loop or safety relay for instant shutdowns. <strong>Contribution:</strong> Developed embedded C/C++ firmware on an ESP32 to calculate real-time temperature derivatives.</p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <a href="https://linkedin.com/in/sasmita-r-nov2711" target="_blank" rel="noopener noreferrer" class="btn-primary">LinkedIn Profile ↗</a>
+        <a href="https://github.com/sasmita-07" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub Profile ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js CDN for Rotating 3D Moon (auto-falls back cleanly if offline) -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/cosmos.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/moon.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
